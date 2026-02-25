@@ -1,0 +1,841 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Para mi Peque ❤️ Feliz Cumpleaños</title>
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Quicksand:wght@400;600&display=swap" rel="stylesheet">
+    <style>
+        :root { --primary: #ffafbd; --accent: #ff385c; }
+        body {
+            margin: 0;
+            background: linear-gradient(135deg, var(--primary) 0%, #ffc3a0 100%);
+            font-family: 'Quicksand', sans-serif;
+            display: flex; flex-direction: column; align-items: center;
+            min-height: 100vh; color: #4a4a4a; padding-bottom: 50px;
+            position: relative;
+            overflow-x: hidden;
+        }
+        
+        /* ===== CORAZONES FLOTANTES VISIBLES ===== */
+        .heart {
+            position: fixed;
+            font-size: 2rem;
+            color: rgba(255, 56, 92, 0.6);
+            user-select: none;
+            pointer-events: none;
+            z-index: 0;
+            animation: float 6s ease-in-out infinite;
+            text-shadow: 0 0 10px rgba(255,255,255,0.5);
+        }
+        
+        .heart:nth-child(1) { top: 5%; left: 3%; animation-delay: 0s; }
+        .heart:nth-child(2) { top: 15%; right: 5%; animation-delay: 1s; font-size: 2.5rem; }
+        .heart:nth-child(3) { bottom: 10%; left: 7%; animation-delay: 2s; }
+        .heart:nth-child(4) { bottom: 20%; right: 10%; animation-delay: 0.5s; font-size: 2.2rem; }
+        .heart:nth-child(5) { top: 30%; left: 15%; animation-delay: 1.5s; font-size: 2.8rem; }
+        .heart:nth-child(6) { top: 60%; right: 20%; animation-delay: 2.5s; }
+        .heart:nth-child(7) { bottom: 40%; left: 25%; animation-delay: 0.8s; font-size: 2.4rem; }
+        .heart:nth-child(8) { top: 75%; right: 30%; animation-delay: 1.8s; }
+        .heart:nth-child(9) { top: 10%; left: 40%; animation-delay: 2.2s; font-size: 2.6rem; }
+        .heart:nth-child(10) { bottom: 50%; right: 45%; animation-delay: 0.3s; }
+        .heart:nth-child(11) { top: 45%; left: 60%; animation-delay: 1.2s; font-size: 2.3rem; }
+        .heart:nth-child(12) { bottom: 65%; right: 60%; animation-delay: 2.7s; }
+        .heart:nth-child(13) { top: 25%; left: 75%; animation-delay: 0.1s; font-size: 2.7rem; }
+        .heart:nth-child(14) { bottom: 5%; right: 75%; animation-delay: 1.9s; }
+        .heart:nth-child(15) { top: 85%; left: 85%; animation-delay: 2.9s; font-size: 3rem; }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0px) rotate(0deg); }
+            50% { transform: translateY(-30px) rotate(10deg); }
+        }
+
+        .header { 
+            text-align: center; 
+            padding: 20px 10px; 
+            position: relative;
+            z-index: 2;
+            width: 100%;
+        }
+        
+        h1 { 
+            font-family: 'Dancing Script', cursive; 
+            font-size: 2.8rem; 
+            color: white; 
+            text-shadow: 2px 2px 6px rgba(0,0,0,0.2); 
+            margin: 0; 
+        }
+        
+        /* ===== MENSAJE ACTIVACIÓN MÚSICA ===== */
+        .mensaje-musica {
+            background: white; 
+            padding: 5px 15px; 
+            border-radius: 50px; 
+            margin-top: -10px; 
+            margin-bottom: 10px; 
+            font-size: 0.9rem; 
+            color: var(--accent); 
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+            position: relative;
+            z-index: 2;
+        }
+        
+        /* ===== BOTÓN DE MÚSICA ELEGANTE ===== */
+        .music-control {
+            position: fixed;
+            top: 15px;
+            right: 15px;
+            background: white;
+            border: none;
+            border-radius: 50%;
+            width: 45px;
+            height: 45px;
+            font-size: 1.5rem;
+            cursor: pointer;
+            z-index: 100;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+            border: 2px solid var(--accent);
+            color: var(--accent);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 0;
+        }
+        
+        .button-grid {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            justify-content: center;
+            margin: 20px 0;
+            position: relative;
+            z-index: 2;
+            width: 95%;
+            max-width: 400px;
+        }
+        
+        .action-button {
+            background: white;
+            border: none;
+            border-radius: 20px;
+            padding: 12px 20px;
+            font-size: 1rem;
+            cursor: pointer;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+            color: var(--accent);
+            font-weight: bold;
+            flex: 1 1 auto;
+            min-width: 100px;
+            transition: transform 0.2s;
+            border: 2px solid var(--accent);
+        }
+        
+        .action-button:hover {
+            transform: scale(1.05);
+            background: var(--accent);
+            color: white;
+        }
+        
+        .input-section {
+            background: rgba(255, 255, 255, 0.95); 
+            padding: 20px; 
+            border-radius: 25px;
+            width: 85%; 
+            max-width: 320px; 
+            text-align: center;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.1); 
+            margin-bottom: 15px;
+            position: relative;
+            z-index: 2;
+        }
+        
+        input { 
+            width: 80px; 
+            padding: 12px; 
+            border-radius: 15px; 
+            border: 2px solid var(--primary); 
+            font-size: 1.5rem; 
+            text-align: center; 
+            outline: none; 
+            color: var(--accent); 
+            font-weight: bold; 
+        }
+        
+        button { 
+            background: var(--accent); 
+            color: white; 
+            border: none; 
+            padding: 15px; 
+            border-radius: 15px; 
+            margin-top: 15px; 
+            font-weight: bold; 
+            width: 100%; 
+            font-size: 1.1rem; 
+            cursor: pointer; 
+            transition: transform 0.2s; 
+        }
+        button:hover { transform: scale(1.02); }
+
+        #display-area { 
+            width: 92%; 
+            max-width: 380px; 
+            display: none; 
+            animation: fadeIn 0.6s ease; 
+            position: relative;
+            z-index: 2;
+        }
+        
+        .card { 
+            background: white; 
+            border-radius: 30px; 
+            padding: 15px; 
+            box-shadow: 0 15px 35px rgba(0,0,0,0.2); 
+            text-align: center; 
+            position: relative; 
+        }
+        
+        .photo-frame { 
+            width: 100%; 
+            height: 420px; 
+            border-radius: 20px; 
+            overflow: hidden; 
+            margin-bottom: 15px; 
+            background: #fff5f7 url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="%23ffafbd"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>') no-repeat center;
+            background-size: 80px;
+        }
+        
+        .photo-frame img { 
+            width: 100%; 
+            height: 100%; 
+            object-fit: cover; 
+            display: block; 
+        }
+        
+        .frase { 
+            font-family: 'Dancing Script', cursive; 
+            font-size: 1.7rem; 
+            color: var(--accent); 
+            line-height: 1.3; 
+            padding: 10px; 
+            min-height: 90px; 
+            display: flex; 
+            align-items: center; 
+            justify-content: center; 
+        }
+        
+        .footer-dates { 
+            font-size: 0.8rem; 
+            color: #bbb; 
+            margin-top: 10px; 
+            font-weight: bold; 
+            border-top: 1px solid #eee; 
+            padding-top: 10px; 
+        }
+        
+        /* ===== GALERÍA ===== */
+        .galeria-modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.9);
+            z-index: 1000;
+            overflow-y: auto;
+        }
+        
+        .galeria-contenido {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            padding: 60px 20px 20px;
+            justify-content: center;
+        }
+        
+        .galeria-contenido img {
+            width: 150px;
+            height: 150px;
+            object-fit: cover;
+            border-radius: 15px;
+            border: 3px solid white;
+            cursor: pointer;
+            transition: transform 0.3s;
+        }
+        
+        .galeria-contenido img:hover {
+            transform: scale(1.1);
+        }
+        
+        .cerrar-galeria {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            background: var(--accent);
+            color: white;
+            border: none;
+            border-radius: 50px;
+            padding: 10px 20px;
+            font-size: 1.2rem;
+            cursor: pointer;
+            z-index: 1001;
+        }
+        
+        /* ===== MODAL SORPRESA (SOLO POEMA) ===== */
+        .sorpresa-modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.9);
+            z-index: 1000;
+            overflow-y: auto;
+        }
+        
+        .sorpresa-contenido {
+            background: white;
+            width: 90%;
+            max-width: 500px;
+            margin: 50px auto;
+            padding: 30px;
+            border-radius: 30px;
+            text-align: center;
+        }
+        
+        .poema-texto {
+            font-family: 'Dancing Script', cursive;
+            font-size: 1.6rem;
+            color: var(--accent);
+            line-height: 1.8;
+            margin: 20px 0;
+            padding: 20px;
+            border: 2px dashed var(--primary);
+            border-radius: 20px;
+            white-space: pre-line;
+            text-align: left;
+        }
+        
+        @keyframes fadeIn { 
+            from { opacity: 0; transform: translateY(30px); } 
+            to { opacity: 1; transform: translateY(0); } 
+        }
+        
+        /* Confeti */
+        .confeti {
+            position: fixed;
+            width: 10px;
+            height: 10px;
+            background: var(--accent);
+            animation: confetiFall 3s ease-in-out forwards;
+            z-index: 2000;
+        }
+        
+        @keyframes confetiFall {
+            0% { transform: translateY(-100vh) rotate(0deg); }
+            100% { transform: translateY(100vh) rotate(720deg); }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- ===== CORAZONES FLOTANTES ===== -->
+    <div class="heart">❤️</div>
+    <div class="heart">❤️</div>
+    <div class="heart">❤️</div>
+    <div class="heart">❤️</div>
+    <div class="heart">❤️</div>
+    <div class="heart">❤️</div>
+    <div class="heart">❤️</div>
+    <div class="heart">❤️</div>
+    <div class="heart">❤️</div>
+    <div class="heart">❤️</div>
+    <div class="heart">❤️</div>
+    <div class="heart">❤️</div>
+    <div class="heart">❤️</div>
+    <div class="heart">❤️</div>
+    <div class="heart">❤️</div>
+
+    <!-- ===== BOTÓN DE MÚSICA (ELEGANTE) ===== -->
+    <button class="music-control" onclick="toggleMusica()">🔈</button>
+
+    <!-- ===== FELIZ CUMPLEAÑOS CON CONFETI ===== -->
+    <div id="felizCumple" style="position: fixed; top: 50%; left: 50%; transform: translate(-50%, -50%); background: white; padding: 30px; border-radius: 50px; box-shadow: 0 0 50px rgba(255,56,92,0.5); z-index: 10000; text-align: center; display: none;">
+        <h1 style="font-family: 'Dancing Script', cursive; font-size: 3rem; color: var(--accent); margin:0;">🎉 ¡Feliz Cumpleaños mi Vida! 🎉</h1>
+        <p style="font-size: 1.5rem;">Te amo con todo mi corazón ❤️</p>
+    </div>
+
+    <div class="header"><h1>100 Razones de mi Amor ❤️</h1></div>
+
+    <!-- ===== MENSAJE PARA ACTIVAR MÚSICA ===== -->
+    <div class="mensaje-musica">
+        👆 Haz clic en cualquier parte para activar la música
+    </div>
+
+    <!-- ===== BOTONES DE ACCIÓN (SOLO 2 BOTONES) ===== -->
+    <div class="button-grid">
+        <button class="action-button" onclick="mostrarGaleria()">📸 Galería</button>
+        <button class="action-button" onclick="mostrarSorpresa()">✨ Sorpresa ✨</button>
+    </div>
+
+    <div class="input-section">
+        <p style="margin-top:0; font-weight:600;">Mi peque, elige un número:</p>
+        <input type="number" id="numInput" min="1" max="100" value="1">
+        <button onclick="revelar()">Ver razón</button>
+    </div>
+
+    <div id="display-area">
+        <div class="card">
+            <div class="photo-frame">
+                <img id="foto" src="" alt="Nuestra foto" onerror="this.style.display='none'">
+            </div>
+            <div class="frase" id="texto"></div>
+            <div class="footer-dates">
+                13-05-2023 | 25-05-2023 | Para siempre ❤️
+            </div>
+        </div>
+    </div>
+
+    <!-- ===== MODAL GALERÍA ===== -->
+    <div id="galeriaModal" class="galeria-modal">
+        <button class="cerrar-galeria" onclick="cerrarGaleria()">✖ Cerrar</button>
+        <div class="galeria-contenido" id="galeriaFotos"></div>
+    </div>
+
+    <!-- ===== MODAL SORPRESA (POEMA) ===== -->
+    <div id="sorpresaModal" class="sorpresa-modal">
+        <div class="sorpresa-contenido">
+            <h2 style="color: var(--accent); font-family: 'Dancing Script', cursive; font-size: 2.5rem;">Para mi Amor ❤️</h2>
+            <div class="poema-texto" id="poemaTexto">
+                Mi amor, cada día a tu lado es un regalo del cielo.
+                
+                Eres la luz que ilumina mi camino cuando todo está oscuro,
+                la razón de mi sonrisa en los días más difíciles,
+                el sueño hermoso del que nunca quiero despertar.
+                
+                En tus ojos encontré mi hogar,
+                en tus brazos mi refugio seguro,
+                en tu amor la razón de mi existir.
+                
+                Recuerdo como si fuera ayer ese 13 de mayo
+                cuando nuestras miradas se cruzaron por primera vez,
+                y supe que mi vida cambiaría para siempre.
+                
+                Luego llegó el 25 de mayo,
+                el día que decidimos caminar juntos,
+                el día que comenzó nuestra historia de amor.
+                
+                Y ahora, mirando hacia atrás,
+                veo cada momento, cada risa, cada lágrima,
+                cada abrazo, cada beso, cada sueño compartido,
+                y doy gracias a la vida por haberme permitido conocerte.
+                
+                Eres la mujer más increíble que conozco,
+                la mamá más maravillosa para nuestra hija,
+                la compañera más leal en este viaje llamado vida.
+                
+                Hoy, en tu cumpleaños,
+                quiero que sepas que mi amor por ti
+                crece más fuerte con cada amanecer,
+                que no hay distancia que pueda separarnos,
+                que no hay obstáculo que no podamos superar juntos.
+                
+                Te amo más allá de las palabras,
+                más allá del tiempo y el espacio,
+                más allá de esta vida y de la siguiente.
+                
+                Feliz Cumpleaños, mi pequeña hermosa.
+                Que este nuevo año de vida
+                te traiga tanta felicidad como tú me has dado a mí.
+                
+                Con todo mi corazón,
+                para siempre tuyo,
+                
+                Tu Dra - BlaBlaBla ❤️
+            </div>
+            <button class="action-button" onclick="cerrarSorpresa()" style="margin-top: 20px;">✖ Cerrar</button>
+        </div>
+    </div>
+
+    <!-- ===== AUDIO PARA YOUTUBE (oculto) ===== -->
+    <div id="youtubePlayer" style="display:none;"></div>
+
+    <script>
+        // ===== API DE YOUTUBE =====
+        let player;
+        let musicaIniciada = false;
+        
+        // Cargar API de YouTube
+        const tag = document.createElement('script');
+        tag.src = 'https://www.youtube.com/iframe_api';
+        const firstScriptTag = document.getElementsByTagName('script')[0];
+        firstScriptTag.parentNode.insertBefore(tag, firstScriptTag);
+        
+        // Lista de canciones (IDs de YouTube)
+        const canciones = [
+            'ISjGBBTSk-Y', // Wisin & Yandel - "Siento frío y tu me abrigaste"
+            'mN4NNG_YHeY', // Eazt
+            '5DbNZgxFKFs'  // Lugar seguro
+        ];
+        
+        let cancionActual = 0;
+        
+        function onYouTubeIframeAPIReady() {
+            player = new YT.Player('youtubePlayer', {
+                height: '0',
+                width: '0',
+                videoId: canciones[0],
+                events: {
+                    'onReady': onPlayerReady,
+                    'onStateChange': onPlayerStateChange
+                },
+                playerVars: {
+                    'autoplay': 0, // Cambiado a 0 para NO auto reproducir
+                    'loop': 0,
+                    'playlist': canciones.join(','),
+                    'controls': 0,
+                    'disablekb': 1,
+                    'fs': 0,
+                    'modestbranding': 1
+                }
+            });
+        }
+        
+        function onPlayerReady(event) {
+            event.target.setVolume(30); // Volumen al 30%
+            // NO reproducir automáticamente
+        }
+        
+        function onPlayerStateChange(event) {
+            // Cuando termina una canción, pasa a la siguiente
+            if (event.data === YT.PlayerState.ENDED) {
+                cancionActual = (cancionActual + 1) % canciones.length;
+                player.loadVideoById(canciones[cancionActual]);
+                if(musicaIniciada) {
+                    player.playVideo();
+                }
+            }
+        }
+        
+        function toggleMusica() {
+            const btn = document.querySelector('.music-control');
+            if(player) {
+                if(player.getPlayerState() === 1) { // Reproduciendo
+                    player.pauseVideo();
+                    btn.innerHTML = '🔈';
+                } else {
+                    player.playVideo();
+                    btn.innerHTML = '🔊';
+                    musicaIniciada = true;
+                }
+            }
+        }
+        
+        // ===== DETECTAR PRIMER CLIC PARA INICIAR MÚSICA =====
+        function iniciarMusicaConPrimerClic() {
+            if(!musicaIniciada && player && player.playVideo) {
+                player.playVideo();
+                musicaIniciada = true;
+                document.querySelector('.music-control').innerHTML = '🔊';
+                console.log("🎵 Música iniciada con clic");
+                
+                // Ocultar mensaje después de activar
+                const mensaje = document.querySelector('.mensaje-musica');
+                if(mensaje) mensaje.style.display = 'none';
+            }
+        }
+        
+        // Detectar cualquier clic del usuario (solo una vez)
+        document.addEventListener('click', function() {
+            iniciarMusicaConPrimerClic();
+        }, { once: true });
+        
+        // También con tecla por si acaso
+        document.addEventListener('keydown', function() {
+            iniciarMusicaConPrimerClic();
+        }, { once: true });
+        
+        // ===== CONFETI Y FELIZ CUMPLEAÑOS =====
+        window.onload = function() {
+            mostrarFelizCumpleaños();
+            cargarGaleria();
+            console.log("Página cargada. Esperando clic para música...");
+        };
+        
+        function mostrarFelizCumpleaños() {
+            // Crear confeti
+            for(let i = 0; i < 100; i++) {
+                setTimeout(() => {
+                    const confeti = document.createElement('div');
+                    confeti.className = 'confeti';
+                    confeti.style.left = Math.random() * 100 + '%';
+                    confeti.style.background = ['#ff385c', '#ffafbd', '#ffc3a0', '#ff6b8b', '#ff8da1'][Math.floor(Math.random() * 5)];
+                    confeti.style.width = Math.random() * 10 + 5 + 'px';
+                    confeti.style.height = confeti.style.width;
+                    confeti.style.borderRadius = Math.random() > 0.5 ? '50%' : '0';
+                    document.body.appendChild(confeti);
+                    
+                    setTimeout(() => confeti.remove(), 3000);
+                }, i * 30);
+            }
+            
+            // Mostrar mensaje
+            const msg = document.getElementById('felizCumple');
+            msg.style.display = 'block';
+            setTimeout(() => {
+                msg.style.display = 'none';
+            }, 4000);
+        }
+        
+        // ===== GALERÍA =====
+        const imagenes = [
+            "IMG-20230524-WA0071.jpg",
+            "IMG-20230524-WA0073.jpg",
+            "IMG-20230526-WA0006.jpg",
+            "IMG-20230526-WA0009.jpg",
+            "IMG-20230531-WA0043.jpg",
+            "IMG_20230601_170507_210.jpg",
+            "IMG-20230607-WA0015.jpg",
+            "IMG_20230608_193644_167.jpg",
+            "IMG_20230608_195813_625.jpg",
+            "IMG-20230612-WA0007.jpg",
+            "IMG_20230613_174010_204.jpg",
+            "IMG_20230802_130600_179.jpg",
+            "IMG_20230802_131839_723.jpg",
+            "IMG_20230802_131902_835.jpg",
+            "IMG_20230802_131915_222.jpg",
+            "IMG_20230802_134318_293.jpg",
+            "IMG_20230804_162126_049.jpg",
+            "IMG_20230804_164134_374.jpg",
+            "IMG_20230804_170502_801.jpg",
+            "IMG_20230804_183926_405.jpg",
+            "IMG-20230804-WA0119.jpg",
+            "IMG-20230807-WA0017.jpg",
+            "IMG_20230817_130416_944.jpg",
+            "IMG_20230817_143444_580.jpg",
+            "IMG_20230902_203258_004.jpg",
+            "IMG_20230902_223000_159.jpg",
+            "IMG_20230902_224349_843.jpg",
+            "IMG_20231209_202243_463.jpg",
+            "IMG_20231224_214854_792.jpg",
+            "IMG_20231225_193502_065.jpg",
+            "IMG_20231225_194731_215.jpg",
+            "IMG_20231225_200004_910.jpg",
+            "IMG_20231225_201126_142.jpg",
+            "IMG_20231228_203541_608.jpg",
+            "IMG_20231231_230553_954.jpg",
+            "IMG_20231231_231043_457.jpg",
+            "IMG_20231231_234430_050.jpg",
+            "IMG_20240101_012047_542.jpg",
+            "IMG_20240102_175947_327.jpg",
+            "IMG_20240111_172509_518.jpg",
+            "IMG_20240225_184646_9.jpg",
+            "IMG_20240302_155934_085.jpg",
+            "IMG_20240302_161817_496.jpg",
+            "IMG_20241225_210418_764.jpg",
+            "IMG_20250104_211549_518.jpg",
+            "IMG_20250106_121841_290.jpg",
+            "IMG_20250111_202915_483.jpg",
+            "IMG_20250214_203949_849.jpg",
+            "IMG-20250214-WA0039.jpg",
+            "IMG-20250214-WA0040.jpg",
+            "IMG_20250224_230633_269.jpg",
+            "IMG_20250227_194404_410.jpg",
+            "IMG-20250228-WA0026.jpg",
+            "IMG-20250302-WA0047.jpg",
+            "IMG-20250712-WA0036.jpg",
+            "IMG-20250724-WA0006.jpg",
+            "IMG_20250908_201116_634.jpg",
+            "IMG_20250913_210628_726.jpg",
+            "IMG_20250920_203822_969.jpg",
+            "IMG_20250920_203822_970.jpg",
+            "IMG_20250920_213648_662.jpg",
+            "IMG_20250920_213819_249.jpg",
+            "IMG_20250920_214008_488.jpg",
+            "IMG_20251024_204435_666.jpg",
+            "IMG_20251104_193408_434.jpg",
+            "IMG_20251104_215337_483.jpg",
+            "IMG_20251104_215349_288.jpg",
+            "IMG_20251107_201416_206.jpg",
+            "IMG_20251107_212155_032.jpg",
+            "IMG_20251122_150923_204.jpg",
+            "IMG_20251122_151307_893.jpg",
+            "IMG_20251205_184012_562.jpg",
+            "IMG_20251224_221407_163.jpg",
+            "IMG_20251224_221528_216.jpg"
+        ];
+
+        function cargarGaleria() {
+            const galeria = document.getElementById('galeriaFotos');
+            imagenes.forEach(img => {
+                const imgElement = document.createElement('img');
+                imgElement.src = img;
+                imgElement.onerror = function() { this.style.display = 'none'; };
+                imgElement.onclick = function() {
+                    document.getElementById('numInput').value = (imagenes.indexOf(img) + 1);
+                    cerrarGaleria();
+                    revelar();
+                };
+                galeria.appendChild(imgElement);
+            });
+        }
+        
+        function mostrarGaleria() {
+            document.getElementById('galeriaModal').style.display = 'block';
+        }
+        
+        function cerrarGaleria() {
+            document.getElementById('galeriaModal').style.display = 'none';
+        }
+        
+        // ===== SORPRESA (POEMA) =====
+        function mostrarSorpresa() {
+            document.getElementById('sorpresaModal').style.display = 'block';
+        }
+        
+        function cerrarSorpresa() {
+            document.getElementById('sorpresaModal').style.display = 'none';
+        }
+        
+        // ===== TUS 100 RAZONES =====
+        const razones = {
+            1: "Amo como me cuidas, amo como cuidas a nuestra bebe, te amo a ti.",
+            2: "Amo tu sonrisa, la mas hermosa que he visto en mi vida.",
+            3: "Amo haberte conocido, porque sin duda, es lo mejor que me ha pasado.",
+            4: "Amo decirte 'mi peque' y ver cómo se te ilumina la mirada.",
+            5: "Amo que un 13 de mayo nuestras vidas se unieron para siempre.",
+            6: "Amo que un 25 de mayo decidimos empezar este camino juntos.",
+            7: "Amo ver cómo eres la mamá más increíble del mundo para nuestra hija.",
+            8: "Amo nuestras idas al estadio para apoyar a los Leones.",
+            9: "Amo celebrar cada Navidad a tu lado y ver tu ilusión.",
+            10: "Amo que nuestra pequeña tenga tu gran corazón y tu luz.",
+            11: "Amo nuestras noches de fiesta y lo bien que la pasamos juntos.",
+            12: "Amo que seas mi refugio seguro cuando el mundo es difícil.",
+            13: "Amo tus abrazos, son el único lugar donde me siento en casa.",
+            14: "Amo que seas tan detallista y que siempre pienses en nosotros.",
+            15: "Amo planear todo mi futuro contigo porque eres mi vida entera.",
+            16: "Amo la forma en que me miras cuando crees que no te veo.",
+            17: "Amo tu valentía para enfrentar cualquier reto por nuestra familia.",
+            18: "Amo que seas mi mejor amiga además de mi esposa.",
+            19: "Amo tu risa, es el sonido más bello que existe para mí.",
+            20: "Amo cuando nos tomamos fotos divertidas y salimos siendo nosotros.",
+            21: "Amo tu olor, es lo primero que quiero sentir cada mañana.",
+            22: "Amo que nunca te rindes y siempre luchas por tus sueños.",
+            23: "Amo cómo me apoyas en cada paso que doy.",
+            24: "Amo que seas tan auténtica y fiel a lo que crees.",
+            25: "Amo que cada 25 sea un recordatorio de nuestra unión.",
+            26: "Amo tu inteligencia y todo lo que me enseñas cada día.",
+            27: "Amo que seas el alma y la reina de nuestro hogar.",
+            28: "Amo nuestras charlas profundas hasta que sale el sol.",
+            29: "Amo cuando caminamos de la mano y el mundo desaparece.",
+            30: "Amo tu sentido del humor, nadie me hace reír como tú.",
+            31: "Amo que seas tan protectora con nuestra bebé.",
+            32: "Amo cómo brillas cuando te vistes para salir conmigo.",
+            33: "Amo que compartas tus sueños y miedos conmigo.",
+            34: "Amo tu paciencia infinita en nuestros momentos difíciles.",
+            35: "Amo que seas mi peque consentida por siempre.",
+            36: "Amo cuando cocinamos juntos y nos llenamos de risas.",
+            37: "Amo tu generosidad y cómo ayudas a los demás.",
+            38: "Amo que seas tan firme en tus metas y proyectos.",
+            39: "Amo la seguridad que me das con solo estar cerca.",
+            40: "Amo que cada día me enamoras de una forma diferente.",
+            41: "Amo tus besos, son la energía que necesito para vivir.",
+            42: "Amo lo trabajadora y dedicada que eres con todo.",
+            43: "Amo cuando me dices cuánto me amas en voz bajita.",
+            44: "Amo que seas mi cómplice en todas mis locuras.",
+            45: "Amo tu dulzura, haces que mi vida sea más suave.",
+            46: "Amo que nuestra historia de amor sea única y real.",
+            47: "Amo verte bailar, me enamoro mil veces más.",
+            48: "Amo que seas mi equilibrio cuando pierdo el norte.",
+            49: "Amo ver nuestras fotos y recordar lo lejos que hemos llegado.",
+            50: "Amo que compartas mi vida y me hagas el hombre más feliz.",
+            51: "Amo que seas mi 13 de mayo eterno, mi mejor fecha.",
+            52: "Amo que nos entendamos con una sola mirada.",
+            53: "Amo tu capacidad de perdonar y sanar con amor.",
+            54: "Amo que seas tan creativa en todo lo que haces.",
+            55: "Amo tus manos, son mi lugar favorito para sostenerme.",
+            56: "Amo que seas la mujer de mi vida y mi gran compañera.",
+            57: "Amo tu voz, es la paz que busco al final del día.",
+            58: "Amo lo apasionada que eres con las cosas que amas.",
+            59: "Amo tus mimos antes de dormir.",
+            60: "Amo que seas mi primer pensamiento al despertar.",
+            61: "Amo tu sencillez y la elegancia de tu alma.",
+            62: "Amo que me motives a ser el hombre que mereces.",
+            63: "Amo cuando buscas mi abrazo sin decir nada.",
+            64: "Amo que seas tan especial con las personas que quiero.",
+            65: "Amo tu honestidad, me ayuda a crecer siempre.",
+            66: "Amo que seas mi puerto seguro en cualquier tormenta.",
+            67: "Amo cuando soñamos despiertos sobre nuestro futuro.",
+            68: "Amo que seas mi esposa y mi compañera de batallas.",
+            69: "Amo tu piel, es mi hogar favorito.",
+            70: "Amo que seas mi familia, mi bendición más grande.",
+            71: "Amo cuando nos combinamos la ropa por casualidad.",
+            72: "Amo que seas mi inspiración para todo lo bueno.",
+            73: "Amo tu lealtad incondicional.",
+            74: "Amo ver la conexión tan hermosa que tienes con la bebé.",
+            75: "Amo que un 25 de mayo el mundo se volvió perfecto.",
+            76: "Amo tu fortaleza, eres un ejemplo para mí.",
+            77: "Amo que seas mi peque hoy, mañana y siempre.",
+            78: "Amo cómo manejas la vida con tanta sabiduría.",
+            79: "Amo tus besos robados.",
+            80: "Amo que nuestra casa se sienta un hogar gracias a ti.",
+            81: "Amo tu fe y cómo nos mantienes unidos.",
+            82: "Amo que estés conmigo en las buenas y en las malas.",
+            83: "Amo tu alegría, es el motor de mis días.",
+            84: "Amo que seas el sueño del que nunca quiero despertar.",
+            85: "Amo que tengamos tantos recuerdos guardados.",
+            86: "Amo tu estilo y esa forma tan tuya de ser.",
+            87: "Amo cuando me buscas para contarme algo importante.",
+            88: "Amo tu independencia y lo fuerte que eres.",
+            89: "Amo que me elijas a mí para compartir tu vida.",
+            90: "Amo que seas mi novia eterna, mi gran amor.",
+            91: "Amo que nuestro amor sea real y sin condiciones.",
+            92: "Amo tus ganas de vivir y de conocer el mundo.",
+            93: "Amo que seas mi musa y mi motor diario.",
+            94: "Amo que todos vean lo especial que eres.",
+            95: "Amo que nuestra historia de amor no tenga fin.",
+            96: "Amo que seas mi roca y mi mayor apoyo.",
+            97: "Amo que seas simplemente tú, sin filtros.",
+            98: "Amo que seas mi presente y mi futuro más brillante.",
+            99: "Amo que seas mi peque hermosa por toda la eternidad.",
+            100: "Amo que nos amaremos por siempre, más allá de la vida."
+        };
+
+        // ===== FUNCIÓN PARA REVELAR =====
+        function revelar() {
+            const num = parseInt(document.getElementById('numInput').value);
+            if(num >= 1 && num <= 100) {
+                const foto = document.getElementById('foto');
+                const area = document.getElementById('display-area');
+                const photoFrame = document.querySelector('.photo-frame');
+                
+                foto.src = "";
+                foto.style.display = 'block';
+                
+                document.getElementById('texto').innerText = razones[num];
+                
+                const indexFoto = (num - 1) % imagenes.length;
+                foto.src = imagenes[indexFoto];
+                
+                foto.onerror = function() {
+                    console.log("No se pudo cargar:", this.src);
+                    this.style.display = 'none';
+                    photoFrame.style.background = '#fff5f7 url(\'data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="%23ffafbd"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>\') no-repeat center';
+                    photoFrame.style.backgroundSize = '80px';
+                };
+                
+                foto.onload = function() {
+                    console.log("Foto cargada:", imagenes[indexFoto]);
+                    photoFrame.style.background = 'none';
+                };
+                
+                area.style.display = 'block';
+                window.scrollTo({ top: area.offsetTop - 50, behavior: 'smooth' });
+            } else {
+                alert("Mi peque, por favor elige un número del 1 al 100 ❤️");
+            }
+        }
+    </script>
+</body>
+</html>
